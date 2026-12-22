@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<suite name="Real Estate Automation Suite">
-
-    <test name="Login and Registration Tests">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Real Estate Automation Suite" parallel="none">
+    <test name="Application smoke">
+        <classes>
+            <class name="tests.SmokeTest"/>
+        </classes>
+    </test>
+    <test name="Login and Registration Regression">
         <classes>
             <class name="tests.LoginTest"/>
             <class name="tests.RegisterTest"/>
         </classes>
     </test>
-
+    <test name="QA-010 Authentication and Authorization">
+        <classes>
+            <class name="tests.AuthenticationTest"/>
+            <class name="tests.AuthorizationTest"/>
+        </classes>
+    </test>
+    <test name="QA-009 Functional Smoke Regression">
+        <classes>
+            <class name="tests.PropertySmokeTest"/>
+        </classes>
+    </test>
+    <test name="Home, navigation, localization and responsive UI">
+        <classes>
+            <class name="tests.HomeTest"/>
+        </classes>
+    </test>
+    <test name="Property search, details, agent management and admin">
+        <classes>
+            <class name="tests.PropertySearchTest"/>
+            <class name="tests.AgentPropertyTest"/>
+            <class name="tests.AdminDashboardTest"/>
+        </classes>
+    </test>
+    <test name="Backend API contract and access control">
+        <classes>
+            <class name="tests.ApiAuthorizationTest"/>
+            <class name="tests.ApiPropertyTest"/>
+            <class name="tests.ApiFavoritesTest"/>
+            <class name="tests.ApiAdminTest"/>
+        </classes>
+    </test>
 </suite>

@@ -11,3 +11,8 @@ test-output/
 
 # Logs
 *.log
+
+# Local secret settings
+.env
+.env.*
+*.local.properties

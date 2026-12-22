@@ -69,11 +69,15 @@ public class LoginTest extends BaseTest {
 	
 	@Test(enabled = true,priority = 5)
 	public void LoginWithEmptyPassword() {
-		loginPage.EnterEmail("");
-		loginPage.EnterPassword("123456789");
-		loginPage.clickLogin();
+		base.TestData.Account account = accountFor("user");
+        driver.get(MyWebSite);
+        loginPage.EnterEmail(account.email);
+        loginPage.EnterPassword("");
+        loginPage.clickLogin();
 		
 		//Assertion
+        Assert.assertTrue(loginPage.IsEmailValid());
+        Assert.assertTrue(loginPage.IsPasswordMissing());
 		Assert.assertEquals(driver.getCurrentUrl(), "http://localhost:3000/login");
 		Assert.assertNotEquals(driver.getCurrentUrl(),"http://localhost:3000/properties");
 		System.out.println("Test 5 - Login With Empty Password");
@@ -102,3 +106,4 @@ public class LoginTest extends BaseTest {
 	}
 	
 }
+
